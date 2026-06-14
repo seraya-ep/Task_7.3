@@ -1,0 +1,14 @@
+{
+  "uid": "mock-api-k6-influxdb",
+  "title": "Mock API - k6 load test (InfluxDB)",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {"type":"timeseries","title":"k6 HTTP requests","gridPos":{"x":0,"y":0,"w":12,"h":8},"targets":[{"datasource":{"type":"influxdb","uid":"InfluxDB-k6"},"query":"SELECT sum(\"value\") FROM \"http_reqs\" WHERE $timeFilter GROUP BY time($__interval) fill(null)","rawQuery":true}]},
+    {"type":"timeseries","title":"k6 response time p95","gridPos":{"x":12,"y":0,"w":12,"h":8},"targets":[{"datasource":{"type":"influxdb","uid":"InfluxDB-k6"},"query":"SELECT percentile(\"value\", 95) FROM \"http_req_duration\" WHERE $timeFilter GROUP BY time($__interval) fill(null)","rawQuery":true}]},
+    {"type":"timeseries","title":"k6 failed checks","gridPos":{"x":0,"y":8,"w":12,"h":8},"targets":[{"datasource":{"type":"influxdb","uid":"InfluxDB-k6"},"query":"SELECT sum(\"value\") FROM \"checks\" WHERE $timeFilter AND \"value\" = 0 GROUP BY time($__interval) fill(null)","rawQuery":true}]},
+    {"type":"timeseries","title":"k6 virtual users","gridPos":{"x":12,"y":8,"w":12,"h":8},"targets":[{"datasource":{"type":"influxdb","uid":"InfluxDB-k6"},"query":"SELECT max(\"value\") FROM \"vus\" WHERE $timeFilter GROUP BY time($__interval) fill(null)","rawQuery":true}]}
+  ]
+}
